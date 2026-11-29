@@ -8,7 +8,6 @@
 #include <thread>
 #include <vector>
 #include <algorithm>
-#include <cstring>
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
@@ -786,13 +785,6 @@ struct patch_web_context
             {
                 const PatchEntry& e = *ep;
                 int on = state.count(e.hash) ? state.at(e.hash) : 0;
-                // CN build: show the GTA VI 40fps patch as enabled, matching the
-                // server-side force-enable (identified by its unique first address).
-                if (!e.lines.empty() && e.lines[0].address &&
-                    strcmp(e.lines[0].address, "0x04373e51") == 0)
-                {
-                    on = 1;
-                }
 
                 o << "<div class='patch-card'>\n";
 
@@ -1229,7 +1221,7 @@ struct patch_web_context
     void add_settings()
     {
         add_setting("apply_patch_diagnostic", "Patch Diagnostic", "Enable verbose notification during patching process", SettingType::Bool, "0");
-        add_setting("apply_120hz_videoout", "Patch VideoOut for 120hz", "Patches libSceVideoOut for 120hz", SettingType::Bool, "1");
+        add_setting("apply_120hz_videoout", "Patch VideoOut for 120hz", "Patches libSceVideoOut for 120hz", SettingType::Bool, "0");
         add_setting("pop_up_browser", "Pop Up Browser", "Automatically opens the browser when injecting the payload", SettingType::Bool, "1");
     }
 
