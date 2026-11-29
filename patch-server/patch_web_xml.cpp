@@ -134,9 +134,7 @@ bool apply_patch_diagnostic_enabled()
 
 bool apply_120hz_enabled()
 {
-    // Force 120Hz video output so 40/60fps patches can divide the refresh rate
-    // cleanly (120/3=40). Display support is still checked in set120hz().
-    return true;
+    return get_root_settings_bool("apply_120hz_videoout");
 }
 
 bool pop_up_browser_enabled()
