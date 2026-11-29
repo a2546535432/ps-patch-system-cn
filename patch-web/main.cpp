@@ -129,11 +129,9 @@ static std::string he(const std::string& s)
     std::string o;
     for (unsigned char c : s)
     {
-        if (c > 127)
-        {
-            o += '?';
-            continue;
-        }
+        // UTF-8 multibyte sequences (bytes >127) are passed through unchanged
+        // so CJK text in patch XML (Title/Name/Note) renders correctly in the
+        // browser. Pages are served with charset=utf-8, so this is safe.
         switch (c)
         {
             case '&':
@@ -363,7 +361,7 @@ struct patch_web_context
     static std::string common_head(const char* title)
     {
         std::ostringstream o;
-        o << "<!DOCTYPE html><html lang='en'><head><meta charset=UTF-8>"
+        o << "<!DOCTYPE html><html lang='zh-CN'><head><meta charset=UTF-8>"
              "<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
              "<title>"
           << title << "</title>"
@@ -381,8 +379,8 @@ struct patch_web_context
                       "--accent:#64b5f6;--accent2:#90a4ae;"
                       "}"
                       "body{background:var(--bg);color:var(--txt);"
-                      "font-family:'Roboto',sans-serif;font-size:14px}"
-                      "h1,h2,h3,h4,h5,h6{font-family:'Roboto',sans-serif;color:var(--txt)}"
+                      "font-family:'Roboto','Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif;font-size:14px}"
+                      "h1,h2,h3,h4,h5,h6{font-family:'Roboto','Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif;color:var(--txt)}"
                       "code,pre,.code-font{font-family:'Roboto Mono',monospace;font-size:13px}"
                       ".card{background:var(--surface);color:var(--txt)}"
                       ".chip{background:var(--surface3);color:var(--txt-dim)}"
@@ -396,7 +394,7 @@ struct patch_web_context
                       ".search-wrap{margin-bottom:16px}"
                       ".search-wrap input{background:var(--surface2);color:var(--txt);"
                       "border:1px solid #444;border-radius:4px;"
-                      "padding:6px 10px;width:320px;font-size:14px;font-family:'Roboto',sans-serif}"
+                      "padding:6px 10px;width:320px;font-size:14px;font-family:'Roboto','Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif}"
                       ".search-wrap input::placeholder{color:#777}"
                       ".file-row{display:flex;gap:16px;padding:8px 10px;"
                       "border-bottom:1px solid var(--border2);align-items:baseline}"
@@ -441,7 +439,7 @@ struct patch_web_context
                       "padding:4px 8px;font-size:13px;font-family:'Roboto Mono',monospace;width:180px}"
                       ".setting-save{margin-left:8px;background:var(--accent);color:#000;"
                       "border:none;border-radius:4px;padding:4px 12px;"
-                      "font-size:12px;cursor:pointer;font-family:'Roboto',sans-serif}"
+                      "font-size:12px;cursor:pointer;font-family:'Roboto','Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif}"
                       ".setting-save:hover{opacity:0.85}"
                       "</style>"
                       "<script>document.documentElement.className+=' js';</script>"
