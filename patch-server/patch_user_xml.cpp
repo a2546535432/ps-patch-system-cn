@@ -462,20 +462,7 @@ int patch_xml_context::read_xml()
             // so only check based on shortest buf length uwu
             const size_t check_len = elf_len >= info_len ? info_len : elf_len;
             const bool elf_match = sid_len(info.name, check_len) == sid_len(pattr.appElf, check_len);
-            bool enabled = patch_hash_enabled(USER_PATCH_PATH, fn_base, hash.c_str());
-            // CN build: force-enable the GTA VI 40fps patch. The XML Title/Name/Note
-            // were translated to Chinese which changes the hash and drops the saved
-            // checkbox state. Identify by its unique first patch address so a fresh
-            // install works without touching the web UI. 60fps stays user-controlled
-            // (mutually exclusive with 40fps).
-            {
-                pugi::xml_node first_line = meta.child("PatchList").child("Line");
-                const char* first_addr = first_line ? first_line.attribute("Address").as_string() : "";
-                if (first_addr && strcmp(first_addr, "0x04373e51") == 0)
-                {
-                    enabled = true;
-                }
-            }
+            const bool enabled = patch_hash_enabled(USER_PATCH_PATH, fn_base, hash.c_str());
             notify_cond(diag,
                         "info.name %s pattr.appElf %s elf_match %d\n"
                         "hash %s enabled %d matched %d\n",
